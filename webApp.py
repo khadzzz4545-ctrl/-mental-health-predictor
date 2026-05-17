@@ -64,12 +64,18 @@ st.markdown("""
 
 @st.cache_resource
 def load_model():
+    import huggingface_hub
     model_path = 'khadijamalik22/mental-health-bert'
-    tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
-    model = AutoModelForSequenceClassification.from_pretrained(
-        model_path, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(model_path)
+    model = AutoModelForSequenceClassification.from_pretrained(model_path)
     model.eval()
-    with open(os.path.join(model_path, 'label_encoder.pkl'), 'rb') as f:
+    
+    # Download label encoder from HuggingFace
+    label_encoder_path = huggingface_hub.hf_hub_download(
+        repo_id=model_path, 
+        filename='label_encoder.pkl'
+    )
+    with open(label_encoder_path, 'rb') as f:
         le = pickle.load(f)
     return tokenizer, model, le
 
