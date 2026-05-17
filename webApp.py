@@ -309,7 +309,7 @@ colors_list = ['#FF6B6B', '#45B7D1', '#96CEB4', '#4ECDC4', '#FFEAA7']
 
 with tab1:
     st.markdown("### Distribution of Mental Health Categories")
-    st.image('C:/mental_health_predictor/plot1_label_distribution.png',
+    st.image('plot1_label_distribution.png',
              use_container_width=True)
     fig2 = px.bar(x=categories, y=[20000]*5, color=categories,
                   color_discrete_sequence=colors_list,
@@ -322,7 +322,7 @@ with tab1:
 
 with tab2:
     st.markdown("### Average Post Length by Category")
-    st.image('C:/mental_health_predictor/plot2_post_length.png',
+    st.image('plot2_post_length.png',
              use_container_width=True)
     avg_lengths = [805, 535, 960, 725, 365]
     fig3 = px.bar(x=avg_lengths, y=categories, orientation='h',
@@ -336,13 +336,13 @@ with tab2:
 
 with tab3:
     st.markdown("### Most Common Words per Category")
-    st.image('C:/mental_health_predictor/plot3_wordclouds.png',
+    st.image('plot3_wordclouds.png',
              use_container_width=True)
     st.caption("Each cloud shows the most frequent meaningful words per category.")
 
 with tab4:
     st.markdown("### Top 10 Keywords per Category")
-    st.image('C:/mental_health_predictor/plot4_top_words.png',
+    st.image('plot4_top_words.png',
              use_container_width=True)
     st.info("💡 Clinical terms like 'manic', 'hallucination', 'psychosis' clearly distinguish categories.")
 
