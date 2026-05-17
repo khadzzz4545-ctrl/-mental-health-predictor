@@ -64,7 +64,7 @@ st.markdown("""
 
 @st.cache_resource
 def load_model():
-    model_path = 'C:/mental_health_predictor/mental_health_model'
+    model_path = 'khadijamalik22/mental-health-bert'
     tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
     model = AutoModelForSequenceClassification.from_pretrained(
         model_path, local_files_only=True)
